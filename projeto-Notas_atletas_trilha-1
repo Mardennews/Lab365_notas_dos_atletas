@@ -1,0 +1,59 @@
+let atletas = [
+ {
+   nome: "Cesar Abascal",
+   notas: [10, 9.34, 8.42, 10, 7.88]
+ },
+ {
+   nome: "Fernando Puntel",
+   notas:  [8, 10, 10, 7, 9.33]
+ },
+ {
+   nome: "Daiane Jelinsky",
+   notas: [7, 10, 9.5, 9.5, 8]
+ },
+ {
+   nome: "Bruno Castro",
+   notas: [10, 10, 10, 9, 9.5]
+ }];
+
+// 1. Loop 'for' para percorrer todos os atletas
+for (let i = 0; i < atletas.length; i++) {
+  let atleta = atletas[i];
+  let nome = atleta.nome;
+  
+  // Criamos uma CÓPIA das notas para não alterar o array original
+  let notas = [...atleta.notas]; 
+  
+  // Exibe o nome do atleta
+  console.log(`Atleta: ${nome}`);
+
+  // 2. Ordena as notas (para a exibição "Notas Obtidas")
+  //    Usando o .sort() padrão (sem função), ele ordena como string,
+  //    o que reproduz a saída exata do exemplo.
+  notas.sort();
+  console.log(`Notas Obtidas: ${notas.join(',')}`);
+
+  // 3. Reordena as notas numericamente (para o cálculo)
+  //    (a, b) => a - b é o comparador correto para números
+  notas.sort((a, b) => a - b);
+  console.log(`Notas (Ordem Numérica): ${notas.join(',')}`);
+
+  // 4. Elimina a maior e a menor nota usando .slice()
+  //    (Pega os 3 valores do meio)
+  let notasComputadas = notas.slice(1, 4);
+
+  // 5. Soma as notas válidas (as 3 do meio) usando .forEach()
+  let soma = 0;
+  notasComputadas.forEach(function(nota) {
+    soma = soma + nota; // (ou soma += nota)
+  });
+
+  // 6. Calcula a média dividindo pela contagem de notas computadas
+  let media = soma / notasComputadas.length;
+  
+  // 7. Exibe o resultado da Média Válida
+  console.log(`Média Válida: ${media}`);
+  
+  // Adiciona uma linha em branco para separar os atletas
+  console.log(""); 
+}
